@@ -256,7 +256,7 @@ body .db{overflow-wrap:anywhere}
 <script>
 
 /* ===== DATA — to add a case, append one object to CASES (see CASE_TEMPLATE) =====
-CASE_TEMPLATE = {id:'018', cat:'network', kind:'sim' (work | lab | sim), type:{en:'Guided simulation',ar:'محاكاة بتوجيه'},
+CASE_TEMPLATE = {id:'020', cat:'network', kind:'sim' (work | lab | sim), type:{en:'Guided simulation',ar:'محاكاة بتوجيه'},
  title:{en:'',ar:''}, summary:{en:'',ar:''}, tools:'Windows · DNS', status:{en:'Resolved in simulation',ar:'تم الحل في المحاكاة'},
  fields:[{l:{en:'Problem description',ar:'وصف المشكلة'}, t:{en:'',ar:''}}, ... last field = Key lesson]} */
 const CATS={"network": {"en": "Networking", "ar": "الشبكات"}, "printer": {"en": "Printing", "ar": "الطابعات"}, "windows": {"en": "Windows", "ar": "ويندوز"}, "identity": {"en": "Identity & access", "ar": "الحسابات والوصول"}, "mobile": {"en": "Mobile / ADB", "ar": "الجوال / ADB"}, "email": {"en": "Email & Microsoft 365", "ar": "البريد وMicrosoft 365"}};
@@ -1726,6 +1726,174 @@ const CASES=[
         "t": {
           "en": "Ask about previous approvals early. Include them in the escalation and alert security while identity verification is underway.",
           "ar": "اسأل مبكراً عن أي موافقات سابقة واذكرها في البلاغ. أخطر فريق الأمن بالتوازي مع التحقق من الهوية."
+        }
+      }
+    ]
+  },
+  {
+    "id": "018",
+    "kind": "sim",
+    "cat": "network",
+    "type": {
+      "en": "Guided simulation",
+      "ar": "محاكاة بتوجيه"
+    },
+    "title": {
+      "en": "Visitor check-in stalled when the DHCP pool ran out of addresses",
+      "ar": "توقّف تسجيل الزوار بسبب نفاد عناوين DHCP"
+    },
+    "summary": {
+      "en": "Two reception computers stayed online while a third could not get an IP address. I helped reception resume check-in and escalated the failed address requests to the network team.",
+      "ar": "ظل جهازان في الاستقبال متصلين بالشبكة، بينما تعذّر على جهاز ثالث الحصول على عنوان IP. ساعدت موظفة الاستقبال على استئناف تسجيل الزوار وصعّدت البلاغ لفريق الشبكات."
+    },
+    "tools": "Windows · Wi-Fi · DHCP · APIPA · ipconfig",
+    "status": {
+      "en": "Resolved in simulation after network team intervention",
+      "ar": "تم الحل في المحاكاة بعد تدخل فريق الشبكات"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Report and scope",
+          "ar": "البلاغ والنطاق"
+        },
+        "t": {
+          "en": "A receptionist could connect to the company Wi-Fi but could not reach the internet or the visitor registration system. Visitors were waiting. Two colleagues on the same network still had working connections.",
+          "ar": "اتصل حاسوب موظفة الاستقبال بشبكة الشركة اللاسلكية، لكن تعذّر الوصول إلى الإنترنت ونظام تسجيل الزوار. بدأ الزوار ينتظرون فيما ظل جهازا زميلتيها يعملان على الشبكة نفسها."
+        }
+      },
+      {
+        "l": {
+          "en": "Address checks",
+          "ar": "فحص إعدادات الشبكة"
+        },
+        "t": {
+          "en": "I ran <code>ipconfig /all</code>. DHCP was enabled, but Windows had assigned itself a 169.254.x.x address (APIPA). There was no default gateway or DNS server. The request to renew the lease with <code>ipconfig /renew</code> timed out.",
+          "ar": "أظهر الأمر <code>ipconfig /all</code> أن DHCP مفعّل، لكن ويندوز اختار عنواناً محلياً تلقائياً (APIPA) يبدأ بـ 169.254، من دون بوابة افتراضية أو خادم DNS. انتهت مهلة طلب تجديد العنوان باستخدام <code>ipconfig /renew</code>."
+        }
+      },
+      {
+        "l": {
+          "en": "Testing a new connection",
+          "ar": "اختبار اتصال جديد"
+        },
+        "t": {
+          "en": "With guidance, I connected an authorized support laptop to the same Wi-Fi. It also assigned itself a local address. The two working computers had valid leases. This pointed to a problem issuing new leases, but did not establish the cause.",
+          "ar": "بتوجيه تدريبي، جرّبت اتصالاً جديداً من حاسوب دعم مصرّح به على الشبكة نفسها. حصل أيضاً على عنوان محلي تلقائي. كانت مدة تأجير العنوان لا تزال سارية على كل من الجهازين المتصلين. رجّحت النتائج وجود مشكلة في منح عناوين جديدة دون أن تحدد سببها."
+        }
+      },
+      {
+        "l": {
+          "en": "Keeping reception open",
+          "ar": "استمرار العمل في الاستقبال"
+        },
+        "t": {
+          "en": "I left the IP settings unchanged. With her colleague’s permission, the receptionist signed out the previous session on a working computer, signed in with her own account and registered a visitor.",
+          "ar": "أبقيت إعدادات الشبكة دون تغيير. بإذن زميلتها، أنهت الموظفة جلسة الزميلة على جهاز يعمل، ثم دخلت بحسابها وسجّلت زائراً."
+        }
+      },
+      {
+        "l": {
+          "en": "Escalation and root cause",
+          "ar": "التصعيد والسبب المؤكد"
+        },
+        "t": {
+          "en": "I escalated the failed requests to the network team. The team confirmed that the DHCP scope had no addresses left to lease and expanded it.",
+          "ar": "صعّدت حالات فشل طلب العناوين إلى فريق الشبكات. أكّد الفريق نفاد العناوين المتاحة للتأجير ضمن نطاق DHCP ووسّع النطاق."
+        }
+      },
+      {
+        "l": {
+          "en": "Verification",
+          "ar": "التحقق"
+        },
+        "t": {
+          "en": "The original computer received a 24-hour DHCP lease, a default gateway and a DNS server. The receptionist signed out of the backup computer, confirmed internet access on her own device and registered another visitor.",
+          "ar": "حصل الجهاز الأصلي على عنوان من DHCP لمدة 24 ساعة مع بوابة افتراضية وخادم DNS. خرجت الموظفة من الجهاز البديل، وتحققت من عودة الإنترنت على جهازها وسجّلت زائراً آخر."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "A working connection may rely on an existing lease. Test whether another device can obtain a new one before treating the fault as a single-computer issue.",
+          "ar": "قد يستمر اتصال جهاز بفضل عنوان ما زال تأجيره سارياً. اختبر قدرة جهاز آخر على الحصول على عنوان جديد قبل حصر العطل في جهاز واحد."
+        }
+      }
+    ]
+  },
+  {
+    "id": "019",
+    "kind": "sim",
+    "cat": "email",
+    "type": {
+      "en": "Guided simulation",
+      "ar": "محاكاة بتوجيه"
+    },
+    "title": {
+      "en": "Teams camera preview blocked by a Windows permission",
+      "ar": "إذن الكاميرا في ويندوز يمنع ظهور الصورة في Teams"
+    },
+    "summary": {
+      "en": "The camera worked in the Windows Camera app, but the Teams preview was blank. Enabling camera access for Teams restored the preview before a meeting.",
+      "ar": "ظهرت الصورة في تطبيق الكاميرا في ويندوز وغابت عن معاينة Teams. عادت المعاينة بعد السماح لتطبيق Teams باستخدام الكاميرا قبل الاجتماع."
+    },
+    "tools": "Microsoft Teams · Windows 11 · Camera permissions",
+    "status": {
+      "en": "Preview restored in simulation without escalation",
+      "ar": "عادت المعاينة في المحاكاة دون تصعيد"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Report and scope",
+          "ar": "البلاغ والنطاق"
+        },
+        "t": {
+          "en": "An HR employee could join a Teams meeting but could not see her own video. The camera had worked the previous day. Her next meeting was due to start in 20 minutes.",
+          "ar": "استطاعت موظفة في الموارد البشرية الانضمام إلى اجتماع Teams، لكن صورتها لم تظهر. كانت الكاميرا تعمل في اليوم السابق، وبقيت عشرون دقيقة على اجتماعها التالي."
+        }
+      },
+      {
+        "l": {
+          "en": "Comparing applications",
+          "ar": "مقارنة التطبيقين"
+        },
+        "t": {
+          "en": "In a guided check, the Windows Camera app showed a live image. After closing that app, we checked the device settings in Teams. The integrated camera was selected, but the preview was still blank.",
+          "ar": "في فحص بتوجيه تدريبي، ظهرت صورة مباشرة في تطبيق الكاميرا في ويندوز. بعد إغلاقه، راجعنا إعدادات الأجهزة في Teams. كانت الكاميرا المدمجة محددة، لكن المعاينة بقيت فارغة."
+        }
+      },
+      {
+        "l": {
+          "en": "Permission check",
+          "ar": "فحص إذن الوصول"
+        },
+        "t": {
+          "en": "In Windows 11 under Settings → Privacy &amp; security → Camera, camera access was enabled for the device and apps. The Microsoft Teams permission was off. We could not determine why it had changed.",
+          "ar": "في إعدادات ويندوز 11، فتحنا قسم الخصوصية والأمان ثم الكاميرا. كان الوصول للكاميرا مفعّلاً للجهاز والتطبيقات، لكن إذن Microsoft Teams كان معطّلاً. لم نعرف سبب تغيّر الإذن."
+        }
+      },
+      {
+        "l": {
+          "en": "Resolution and verification",
+          "ar": "الحل والتحقق"
+        },
+        "t": {
+          "en": "I asked the employee to enable camera access for Teams and check the preview again. She confirmed that she could see herself. The test covered the local preview only. We did not check video transmission in a live meeting.",
+          "ar": "طلبت من الموظفة تفعيل إذن الكاميرا لتطبيق Teams وإعادة اختبار المعاينة. أكدت ظهور صورتها. اقتصر التحقق على المعاينة المحلية ولم نختبر وصول الفيديو إلى المشاركين في اجتماع فعلي."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "A live image in one app shows that the camera can capture video. Another app may still lack permission to use it. Check the selected camera and the app’s access before changing drivers.",
+          "ar": "ظهور الصورة في تطبيق يثبت أن الكاميرا قادرة على التقاط الفيديو، لكن قد يفتقر تطبيق آخر إلى إذن استخدامها. راجع الكاميرا المحددة وإذن التطبيق قبل تغيير التعريفات."
         }
       }
     ]
