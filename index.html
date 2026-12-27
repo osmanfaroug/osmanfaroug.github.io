@@ -148,6 +148,12 @@ body .db{overflow-wrap:anywhere}
 @media(min-width:900px) and (max-width:1150px){.chips{flex-wrap:wrap}.ctl{position:static}}
 @media(min-width:1151px){.chips{flex-wrap:wrap}}
 .feature .arrow{display:flex}.hero .role{word-spacing:1px}
+
+/* Storage use in the OneDrive case */
+.quota-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:12px;font-size:.87rem;font-weight:600;font-variant-numeric:tabular-nums}
+.quota-track{width:100%;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.quota-track>span{display:block;background:var(--blue);height:100%;border-radius:inherit}
+.quota-row+.quota-row .quota-track>span{background:var(--acc)}
 </style>
 </head>
 <body>
@@ -256,7 +262,7 @@ body .db{overflow-wrap:anywhere}
 <script>
 
 /* ===== DATA — to add a case, append one object to CASES (see CASE_TEMPLATE) =====
-CASE_TEMPLATE = {id:'020', cat:'network', kind:'sim' (work | lab | sim), type:{en:'Guided simulation',ar:'محاكاة بتوجيه'},
+CASE_TEMPLATE = {id:'021', cat:'network', kind:'sim' (work | lab | sim), type:{en:'Guided simulation',ar:'محاكاة بتوجيه'},
  title:{en:'',ar:''}, summary:{en:'',ar:''}, tools:'Windows · DNS', status:{en:'Resolved in simulation',ar:'تم الحل في المحاكاة'},
  fields:[{l:{en:'Problem description',ar:'وصف المشكلة'}, t:{en:'',ar:''}}, ... last field = Key lesson]} */
 const CATS={"network": {"en": "Networking", "ar": "الشبكات"}, "printer": {"en": "Printing", "ar": "الطابعات"}, "windows": {"en": "Windows", "ar": "ويندوز"}, "identity": {"en": "Identity & access", "ar": "الحسابات والوصول"}, "mobile": {"en": "Mobile / ADB", "ar": "الجوال / ADB"}, "email": {"en": "Email & Microsoft 365", "ar": "البريد وMicrosoft 365"}};
@@ -1894,6 +1900,90 @@ const CASES=[
         "t": {
           "en": "A live image in one app shows that the camera can capture video. Another app may still lack permission to use it. Check the selected camera and the app’s access before changing drivers.",
           "ar": "ظهور الصورة في تطبيق يثبت أن الكاميرا قادرة على التقاط الفيديو، لكن قد يفتقر تطبيق آخر إلى إذن استخدامها. راجع الكاميرا المحددة وإذن التطبيق قبل تغيير التعريفات."
+        }
+      }
+    ]
+  },
+  {
+    "id": "020",
+    "kind": "lab",
+    "cat": "email",
+    "type": {
+      "en": "Guided personal project",
+      "ar": "مشروع شخصي بتوجيه"
+    },
+    "title": {
+      "en": "A Teams storage warning on Android",
+      "ar": "تنبيه امتلاء التخزين في Teams على أندرويد"
+    },
+    "summary": {
+      "en": "I traced the warning to OneDrive, freed 4.7 GB and verified that I could send and open a PDF in Teams.",
+      "ar": "حدّدت أن OneDrive استهلك كامل المساحة. حرّرت 4.7 غيغابايت، ثم أرسلت ملف PDF في Teams وفتحته من الدردشة."
+    },
+    "tools": "Microsoft Teams · OneDrive · Microsoft account · Android",
+    "status": {
+      "en": "Storage freed and PDF upload verified · 27 Dec 2026",
+      "ar": "تم تحرير المساحة والتحقق من رفع الملف · 27 ديسمبر 2026"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Where the storage went",
+          "ar": "تحديد مصدر الاستهلاك"
+        },
+        "t": {
+          "en": "While setting up Teams for interviews on my Android phone, I saw a warning that storage was full. With AI guidance, I checked my Microsoft account’s storage breakdown. OneDrive used all 5 GB and Outlook attachments used 0 GB.",
+          "ar": "أثناء إعداد Teams على هاتفي لمقابلات العمل، ظهر تنبيه بامتلاء التخزين. استعنت بإرشادات الذكاء الاصطناعي لمراجعة استهلاك حساب Microsoft. استهلك OneDrive كامل الحصة السحابية البالغة 5 غيغابايت، وبلغ استهلاك مرفقات Outlook صفرًا."
+        }
+      },
+      {
+        "l": {
+          "en": "OneDrive storage before and after cleanup",
+          "ar": "مساحة OneDrive المستخدمة قبل التنظيف وبعده"
+        },
+        "t": {
+          "en": "I reviewed the largest files, deleted those I no longer needed and removed them from the OneDrive recycle bin. The refreshed dashboard showed <strong>4.7 GB free</strong>.<span class=\"quota-row\"><span>Before</span><bdi dir=\"ltr\">5 / 5 GB · 100%</bdi><span class=\"quota-track\" aria-hidden=\"true\"><span style=\"width:100%\"></span></span></span><span class=\"quota-row\"><span>After</span><bdi dir=\"ltr\">0.3 / 5 GB · 6%</bdi><span class=\"quota-track\" aria-hidden=\"true\"><span style=\"width:6%\"></span></span></span>",
+          "ar": "راجعت أكبر الملفات، وحذفت ما لم أعد أحتاجه منها، ثم أزلته من سلة محذوفات OneDrive. بعد تحديث الصفحة، تأكدت من توفر <strong>4.7 غيغابايت</strong>.<span class=\"quota-row\"><span>قبل التنظيف</span><bdi dir=\"ltr\">5 / 5 GB · 100%</bdi><span class=\"quota-track\" aria-hidden=\"true\"><span style=\"width:100%\"></span></span></span><span class=\"quota-row\"><span>بعد التنظيف</span><bdi dir=\"ltr\">0.3 / 5 GB · 6%</bdi><span class=\"quota-track\" aria-hidden=\"true\"><span style=\"width:6%\"></span></span></span>"
+        }
+      },
+      {
+        "l": {
+          "en": "Attachment test",
+          "ar": "اختبار المرفقات"
+        },
+        "t": {
+          "en": "I sent <bdi>Teams-Test.pdf</bdi> to myself in Teams and opened it from the chat. The test phrase and all three shapes displayed correctly.",
+          "ar": "أرسلت ملف <bdi>Teams-Test.pdf</bdi> إلى نفسي في Teams وفتحته من الدردشة. ظهرت عبارة «نيل ٤٧» والأشكال الثلاثة بوضوح."
+        }
+      },
+      {
+        "l": {
+          "en": "Account setup",
+          "ar": "إعداد الحساب"
+        },
+        "t": {
+          "en": "I also verified my preferred email address and made it the primary sign-in alias on the same account. The page showed an error, but an email confirmed the change. I reopened the settings, checked the primary label and reviewed my verification methods.",
+          "ar": "أضفت أيضًا بريدي المفضّل إلى حساب Microsoft الشخصي، وتحققت من ملكيته واخترته عنوانًا أساسيًا للدخول. ظهرت رسالة خطأ، ثم وصلني بريد يؤكد نجاح التغيير. فتحت الإعدادات مجددًا وتأكدت من ظهور كلمة «أساسي» بجوار العنوان وراجعت طرق التحقق من الهوية."
+        }
+      },
+      {
+        "l": {
+          "en": "Meeting check",
+          "ar": "اختبار الاجتماع"
+        },
+        "t": {
+          "en": "I started a solo meeting and checked the camera preview and microphone locally. I did not test audio or video with a second participant.",
+          "ar": "بدأت اجتماعًا فرديًا واختبرت معاينة الكاميرا والميكروفون على الهاتف. لم أختبر وصول الصوت والصورة إلى مشارك آخر."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "I needed two checks. The dashboard confirmed the storage change. Sending and reopening the PDF confirmed that attachments worked in Teams.",
+          "ar": "احتجت إلى فحصين. أثبتت لوحة التخزين أن المساحة أصبحت متاحة، وأكّد إرسال الملف وفتحه أن المرفقات تعمل في Teams."
         }
       }
     ]
