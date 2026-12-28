@@ -2141,6 +2141,80 @@ const CASES=[
         }
       }
     ]
+  },
+  {
+    "id": "024",
+    "kind": "sim",
+    "cat": "printer",
+    "type": {
+      "en": "Guided simulation",
+      "ar": "محاكاة بتوجيه"
+    },
+    "title": {
+      "en": "A printer tries to feed paper but the sheets stay in the tray",
+      "ar": "الطابعة تحاول السحب والورق لا يتحرك"
+    },
+    "summary": {
+      "en": "A sales employee needed a quote for a waiting customer. After we straightened the paper and adjusted the side guide, she printed the complete quote.",
+      "ar": "احتاجت موظفة مبيعات إلى طباعة عرض سعر لعميل ينتظر. بعد تسوية الورق وضبط الموجّه الجانبي، طبعت العرض كاملاً."
+    },
+    "tools": "HP LaserJet Pro · Windows · Print Queue · Print Spooler",
+    "status": {
+      "en": "Printing verified in simulation · No escalation needed",
+      "ar": "نجحت الطباعة في المحاكاة وأُغلق البلاغ دون تصعيد"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Phone report",
+          "ar": "البلاغ الهاتفي"
+        },
+        "t": {
+          "en": "The employee heard the printer try to pick up paper several times after each print request. The tray was half full, but no sheets moved.",
+          "ar": "أفادت الموظفة بأن الطابعة تحاول سحب الورق عدة مرات بعد كل طلب طباعة. كان الدرج ممتلئاً إلى النصف، والورق لا يتحرك."
+        }
+      },
+      {
+        "l": {
+          "en": "Three copies of one job",
+          "ar": "ثلاث محاولات لطباعة الملف نفسه"
+        },
+        "t": {
+          "en": "I confirmed that all three jobs were hers and that she had saved the original quote. Resume was unavailable. She cancelled the duplicate attempts and sent a new job. Restarting the local Print Spooler and retrying the job had no effect.",
+          "ar": "تأكدت أن المهام الثلاث تخص الموظفة وأنها حفظت الملف الأصلي. كان خيار الاستئناف معطّلاً. ألغت الموظفة المحاولات المتكررة وأرسلت طلباً جديداً. استمر العطل بعد إعادة تشغيل خدمة الطباعة المحلية وإعادة محاولة طباعة المستند."
+        }
+      },
+      {
+        "l": {
+          "en": "The message on the printer",
+          "ar": "رسالة شاشة الطابعة"
+        },
+        "t": {
+          "en": "I asked her to read the display. It showed <strong>No Paper Pickup</strong>. She saw no jam. After a coaching prompt, I asked how the paper sat in the tray. She noticed the stack was crooked and the side guide was too far from the paper.",
+          "ar": "طلبت منها قراءة شاشة الطابعة، فظهرت رسالة <bdi style=\"display:inline-block\">No Paper Pickup</bdi> أي تعذّر سحب الورق. لم ترَ ورقاً عالقاً. بعد تلميح تدريبي سألتها عن وضع الورق في الدرج، فلاحظت أن الرصّة مائلة وأن هناك فراغاً بينها وبين الموجّه الجانبي."
+        }
+      },
+      {
+        "l": {
+          "en": "Verification",
+          "ar": "التحقق من الحل"
+        },
+        "t": {
+          "en": "She straightened the stack, adjusted the side guide, closed the tray and pressed OK. The error cleared. She confirmed that every page of the quote was present and legible. I reminded her to check the paper alignment when refilling the tray.",
+          "ar": "سوّت الموظفة رصّة الورق وضبطت الموجّه الجانبي وأغلقت الدرج وضغطت زر الموافقة. اختفى التنبيه وأكدت أن جميع صفحات العرض خرجت واضحة وكاملة. ذكّرتها بمراجعة وضع الورق عند تعبئة الدرج."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "Next time I would ask for the printer’s display message before restarting a Windows service. Adjusting the paper and guide together restored printing, so the test did not isolate which adjustment fixed the problem.",
+          "ar": "في المرة القادمة سأسأل عن رسالة الطابعة قبل إعادة تشغيل خدمة في ويندوز. عادت الطباعة بعد تعديل الورق والموجّه معاً، لذلك لم يحدّد الاختبار أيّ التعديلين حسم المشكلة."
+        }
+      }
+    ]
   }
 ];
 const KINDS={work:{en:'Workplace',ar:'خبرة مهنية'},lab:{en:'Personal projects',ar:'مشاريع شخصية'},sim:{en:'Simulations',ar:'محاكاة'}};
