@@ -154,6 +154,12 @@ body .db{overflow-wrap:anywhere}
 .quota-track{width:100%;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
 .quota-track>span{display:block;background:var(--blue);height:100%;border-radius:inherit}
 .quota-row+.quota-row .quota-track>span{background:var(--acc)}
+
+/* Selected fields from the Windows printer test page */
+.print-check{display:block;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.88rem}
+.print-check>[role=listitem]{display:flex;align-items:baseline;justify-content:space-between;gap:1px 14px;flex-wrap:wrap;padding:8px 13px;color:var(--muted)}
+.print-check>[role=listitem]+[role=listitem]{border-top:1px solid var(--line)}
+.print-check bdi{font-weight:600;color:var(--text);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -232,7 +238,7 @@ body .db{overflow-wrap:anywhere}
 <div class="sk"><strong><span lang="en">Windows support</span><span lang="ar">دعم ويندوز</span></strong><p><span lang="en">Windows 10/11, system settings, applications and Task Manager.</span><span lang="ar">ويندوز 10/11 والإعدادات والتطبيقات ومدير المهام.</span></p></div>
 <div class="sk"><strong><span lang="en">Network diagnostics</span><span lang="ar">تشخيص الشبكات</span></strong><p><span lang="en">TCP/IP, DHCP, DNS fundamentals and basic connectivity checks.</span><span lang="ar">أساسيات TCP/IP وDHCP وDNS وفحص الاتصال.</span></p></div>
 <div class="sk"><strong><span lang="en">User account support</span><span lang="ar">دعم حسابات المستخدمين</span></strong><p><span lang="en">Guided practice in account lockouts, MFA incident escalation and Active Directory basics.</span><span lang="ar">تدريب موجّه على التعامل مع قفل الحسابات وتصعيد بلاغات المصادقة متعددة العوامل وأساسيات Active Directory.</span></p></div>
-<div class="sk"><strong><span lang="en">Hardware &amp; printing</span><span lang="ar">الأجهزة والطباعة</span></strong><p><span lang="en">PC components, peripherals and print queue troubleshooting.</span><span lang="ar">مكونات الحاسوب والملحقات وتشخيص قائمة الطباعة.</span></p></div>
+<div class="sk"><strong><span lang="en">Hardware &amp; printing</span><span lang="ar">الأجهزة والطباعة</span></strong><p><span lang="en">PC components, peripherals, <a href="#case-022">network printer setup</a> and print queue troubleshooting.</span><span lang="ar">مكونات الحاسوب والملحقات و<a href="#case-022">إعداد الطابعات عبر الشبكة</a> وتشخيص مشكلات قائمة الطباعة.</span></p></div>
 <div class="sk"><strong><span lang="en">Service desk</span><span lang="ar">مكتب المساعدة</span></strong><p><span lang="en">Scope, incident documentation, verification and escalation decisions.</span><span lang="ar">تحديد النطاق وتوثيق البلاغات والتحقق وقرارات التصعيد.</span></p></div>
 <div class="sk"><strong><span lang="en">User communication</span><span lang="ar">التواصل مع المستخدم</span></strong><p><span lang="en">Clarifying questions, step-by-step support and resolution confirmation.</span><span lang="ar">الأسئلة التوضيحية والدعم خطوة بخطوة وتأكيد الحل.</span></p></div>
 <div class="sk"><strong><span lang="en">Android &amp; ADB diagnostics</span><span lang="ar">تشخيص أندرويد وADB</span></strong><p><span lang="en">Wireless ADB, shell commands, CPU, memory, storage and thermal baseline checks on a personal device.</span><span lang="ar">ADB اللاسلكي وأوامر الطرفية وفحص المعالج والذاكرة والتخزين والحرارة على جهاز شخصي.</span></p></div>
@@ -2068,6 +2074,70 @@ const CASES=[
         "t": {
           "en": "I initially advised the employee to keep working while the review was still open. Next time, I would confirm any temporary restrictions with security and tell the employee when to expect an update. A download alone does not establish that a file ran.",
           "ar": "سمحت للموظفة في البداية بمواصلة العمل أثناء التحقيق. في حالة مماثلة سأستوضح من فريق الأمن أي قيود مؤقتة وأحدّد للموظفة موعد التحديث. تأكيد تنزيل الملف وحده لا يثبت تشغيله."
+        }
+      }
+    ]
+  },
+  {
+    "id": "022",
+    "kind": "lab",
+    "cat": "printer",
+    "type": {
+      "en": "Guided personal project",
+      "ar": "مشروع شخصي بتوجيه"
+    },
+    "title": {
+      "en": "Network printing on a Canon PIXMA G3410",
+      "ar": "الطباعة عبر الشبكة على طابعة Canon PIXMA G3410"
+    },
+    "summary": {
+      "en": "I added our home printer to my Windows laptop and verified the connection by printing a test page.",
+      "ar": "أضفت طابعة المنزل إلى حاسوبي المحمول في ويندوز، وتحققت من الاتصال بطباعة صفحة اختبار."
+    },
+    "tools": "Windows · Canon G3410 · Microsoft IPP Class Driver · WSD",
+    "status": {
+      "en": "Test page printed successfully · 28 Dec 2026",
+      "ar": "نجحت طباعة صفحة الاختبار · 28 ديسمبر 2026"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Starting point",
+          "ar": "نقطة البداية"
+        },
+        "t": {
+          "en": "We could already print from our phones. With AI guidance, I first checked whether Windows could find the printer on our home network.",
+          "ar": "كنا نطبع من هواتفنا بالفعل. استعنت بإرشادات الذكاء الاصطناعي للتحقق أولًا من ظهور الطابعة في ويندوز عبر شبكة المنزل."
+        }
+      },
+      {
+        "l": {
+          "en": "Adding the printer in Windows",
+          "ar": "إضافة الطابعة في ويندوز"
+        },
+        "t": {
+          "en": "I pressed <bdi>Win + R</bdi> and ran <code style=\"display:inline-block\">ms-settings:printers</code> to open Printers &amp; scanners. Windows found the G3410 as <strong>Canon G3010 series</strong>. I selected <strong>Add device</strong> and watched the status change from Connecting to Ready.",
+          "ar": "ضغطت على <bdi dir=\"ltr\">Win + R</bdi> وشغّلت الأمر <code style=\"display:inline-block\">ms-settings:printers</code> لفتح إعدادات الطابعات والماسحات الضوئية. ظهرت الطابعة باسم <strong><bdi style=\"display:inline-block\">Canon G3010 series</bdi></strong>. اخترت «إضافة جهاز» وتغيّرت الحالة من «جارٍ الاتصال» إلى «جاهزة»."
+        }
+      },
+      {
+        "l": {
+          "en": "Evidence from the Windows test page",
+          "ar": "بيانات من صفحة اختبار ويندوز"
+        },
+        "t": {
+          "en": "In Printer properties, I selected <strong>Print Test Page</strong>. I checked the printed sheet and recorded three details.<span class=\"print-check\" role=\"list\"><span role=\"listitem\"><span>Printer name</span><bdi dir=\"ltr\">Canon G3010 series</bdi></span><span role=\"listitem\"><span>Driver name</span><bdi dir=\"ltr\">Microsoft IPP Class Driver</bdi></span><span role=\"listitem\"><span>Port prefix</span><bdi dir=\"ltr\">WSD-</bdi></span></span>",
+          "ar": "من خصائص الطابعة اخترت «طباعة صفحة اختبار». راجعت الورقة المطبوعة وسجّلت منها ثلاث معلومات.<span class=\"print-check\" role=\"list\"><span role=\"listitem\"><span>اسم الطابعة</span><bdi dir=\"ltr\">Canon G3010 series</bdi></span><span role=\"listitem\"><span>اسم التعريف</span><bdi dir=\"ltr\">Microsoft IPP Class Driver</bdi></span><span role=\"listitem\"><span>بداية اسم المنفذ</span><bdi dir=\"ltr\">WSD-</bdi></span></span>"
+        }
+      },
+      {
+        "l": {
+          "en": "What I learned",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "The printed page confirmed that the job reached the printer. I learned that the <strong>WSD-</strong> prefix in the Port Name(s) field identifies a network port.",
+          "ar": "أكدت الورقة المطبوعة وصول المهمة إلى الطابعة. وتعلّمت أن ظهور <bdi dir=\"ltr\">WSD-</bdi> في بداية اسم المنفذ يدل على أن ويندوز أرسل المهمة عبر الشبكة."
         }
       }
     ]
