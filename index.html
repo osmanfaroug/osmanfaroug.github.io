@@ -1987,6 +1987,90 @@ const CASES=[
         }
       }
     ]
+  },
+  {
+    "id": "021",
+    "kind": "sim",
+    "cat": "email",
+    "type": {
+      "en": "Guided simulation",
+      "ar": "محاكاة بتوجيه"
+    },
+    "title": {
+      "en": "A supplier quote led to an unexpected ZIP download",
+      "ar": "رابط عرض أسعار أدّى إلى تنزيل ملف ZIP غير متوقع"
+    },
+    "summary": {
+      "en": "A supplier denied sending a quote. I helped the employee report the email and gave the security team the filename and download time without opening the file.",
+      "ar": "نفى المورّد إرسال عرض الأسعار. ساعدت الموظفة في الإبلاغ عن الرسالة ونقلت اسم الملف ووقت تنزيله إلى فريق الأمن دون فتحه."
+    },
+    "tools": "Outlook · Microsoft 365 · Phishing triage · Escalation",
+    "status": {
+      "en": "Closed in simulation after security review and user confirmation",
+      "ar": "أُغلق البلاغ في المحاكاة بعد مراجعة فريق الأمن والتأكد من الموظفة أن عملها يسير بصورة طبيعية"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Initial report",
+          "ar": "البلاغ الأولي"
+        },
+        "t": {
+          "en": "A purchasing employee followed a link in an Outlook message that appeared to come from a familiar supplier. A Microsoft 365 sign-in page appeared. She said she had entered no credentials.",
+          "ar": "فتحت موظفة في المشتريات رابطاً في رسالة Outlook بدت وكأنها من مورّد تتعامل معه. ظهرت صفحة تطلب تسجيل الدخول إلى Microsoft 365. أفادت الموظفة بأنها لم تُدخل بياناتها."
+        }
+      },
+      {
+        "l": {
+          "en": "Checking the sender",
+          "ar": "التحقق من المرسل"
+        },
+        "t": {
+          "en": "I asked about the sender. The employee called the supplier on a known number and learned they had not sent the message. I guided her through reporting it as phishing in Outlook and closing the page, then escalated the incident to the security team.",
+          "ar": "سألت الموظفة عن المرسل، فاتصلت بالمورّد على رقم معروف لديها ونفى إرسال الرسالة. أرشدتها إلى الإبلاغ عن التصيّد في Outlook وإغلاق الصفحة، ثم صعّدت البلاغ إلى فريق أمن المعلومات."
+        }
+      },
+      {
+        "l": {
+          "en": "What happened after the click",
+          "ar": "ما حدث بعد فتح الرابط"
+        },
+        "t": {
+          "en": "At the security team’s request, I asked about downloads, opened files and approvals. The employee recalled a download icon but had opened no files and approved no prompts. I asked her to read the filename and time from Downloads without opening or deleting anything. She found a ZIP file downloaded around the time of the click. I passed both details to security.",
+          "ar": "بطلب من فريق الأمن سألت عن التنزيلات وفتح الملفات والموافقات. تذكّرت الموظفة ظهور علامة التنزيل، وأفادت بأنها لم تفتح أي ملف ولم توافق على أي طلب. طلبت منها قراءة اسم الملف ووقته من قائمة التنزيلات دون فتحه أو حذفه. وجدت ملف ZIP نزل وقت فتح الرابط تقريباً، فنقلت الاسم والوقت إلى الفريق."
+        }
+      },
+      {
+        "l": {
+          "en": "Security review",
+          "ar": "نتيجة التحقيق"
+        },
+        "t": {
+          "en": "The security team reviewed the device and logs and found no evidence of malware execution. Endpoint protection quarantined the file. The team blocked the link across the company and cleared the employee to continue working.",
+          "ar": "راجع فريق الأمن الجهاز والسجلات ولم يجد مؤشرات على تشغيل برمجيات خبيثة. عزل نظام الحماية الملف، وحظر الفريق الرابط على مستوى الشركة وسمح للموظفة بمواصلة العمل."
+        }
+      },
+      {
+        "l": {
+          "en": "User follow-up",
+          "ar": "المتابعة مع الموظفة"
+        },
+        "t": {
+          "en": "I relayed the outcome and the employee confirmed she could work normally. We discussed how to verify an unexpected request using a contact method she already trusted.",
+          "ar": "نقلت النتيجة إلى الموظفة وأكدت أنها تواصل عملها بصورة طبيعية. ناقشنا كيف تتحقق من أي طلب غير معتاد مع المورّد عبر وسيلة تواصل موثوقة لديها من قبل."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "I initially advised the employee to keep working while the review was still open. Next time, I would confirm any temporary restrictions with security and tell the employee when to expect an update. A download alone does not establish that a file ran.",
+          "ar": "سمحت للموظفة في البداية بمواصلة العمل أثناء التحقيق. في حالة مماثلة سأستوضح من فريق الأمن أي قيود مؤقتة وأحدّد للموظفة موعد التحديث. تأكيد تنزيل الملف وحده لا يثبت تشغيله."
+        }
+      }
+    ]
   }
 ];
 const KINDS={work:{en:'Workplace',ar:'خبرة مهنية'},lab:{en:'Personal projects',ar:'مشاريع شخصية'},sim:{en:'Simulations',ar:'محاكاة'}};
