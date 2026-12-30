@@ -271,8 +271,8 @@ body .db{overflow-wrap:anywhere}
 CASE_TEMPLATE = {id:'021', cat:'network', kind:'sim' (work | lab | sim), type:{en:'Guided simulation',ar:'محاكاة بتوجيه'},
  title:{en:'',ar:''}, summary:{en:'',ar:''}, tools:'Windows · DNS', status:{en:'Resolved in simulation',ar:'تم الحل في المحاكاة'},
  fields:[{l:{en:'Problem description',ar:'وصف المشكلة'}, t:{en:'',ar:''}}, ... last field = Key lesson]} */
-const CATS={"network": {"en": "Networking", "ar": "الشبكات"}, "printer": {"en": "Printing", "ar": "الطابعات"}, "windows": {"en": "Windows", "ar": "ويندوز"}, "identity": {"en": "Identity & access", "ar": "الحسابات والوصول"}, "mobile": {"en": "Mobile / ADB", "ar": "الجوال / ADB"}, "email": {"en": "Email & Microsoft 365", "ar": "البريد وMicrosoft 365"}};
-const ICONS={"network": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M5 8a10 10 0 0 1 14 0M8 10.5a6 6 0 0 1 8 0M2 5a14 14 0 0 1 20 0\"/>", "printer": "<path d=\"M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 12h2\"/>", "windows": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4M5 11h3l2-4 3 7 2-3h4\"/>", "identity": "<rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"2\"/><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v3\"/>", "mobile": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 18h4M9 10l2 2 4-4\"/>", "email": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>"};
+const CATS={"network": {"en": "Networking", "ar": "الشبكات"}, "printer": {"en": "Printing", "ar": "الطابعات"}, "windows": {"en": "Windows", "ar": "ويندوز"}, "identity": {"en": "Identity & access", "ar": "الحسابات والوصول"}, "mobile": {"en": "Mobile / ADB", "ar": "الجوال / ADB"}, "email": {"en": "Email & Microsoft 365", "ar": "البريد وMicrosoft 365"}, "display": {"en": "Displays", "ar": "الشاشات"}};
+const ICONS={"network": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M5 8a10 10 0 0 1 14 0M8 10.5a6 6 0 0 1 8 0M2 5a14 14 0 0 1 20 0\"/>", "printer": "<path d=\"M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 12h2\"/>", "windows": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4M5 11h3l2-4 3 7 2-3h4\"/>", "identity": "<rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"2\"/><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v3\"/>", "mobile": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M10 18h4M9 10l2 2 4-4\"/>", "email": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>", "display": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M12 17v4M8 21h8M6 9h7m-3-3 3 3-3 3\"/>"};
 const CASES=[
   {
     "id": "001",
@@ -2212,6 +2212,90 @@ const CASES=[
         "t": {
           "en": "Next time I would ask for the printer’s display message before restarting a Windows service. Adjusting the paper and guide together restored printing, so the test did not isolate which adjustment fixed the problem.",
           "ar": "في المرة القادمة سأسأل عن رسالة الطابعة قبل إعادة تشغيل خدمة في ويندوز. عادت الطباعة بعد تعديل الورق والموجّه معاً، لذلك لم يحدّد الاختبار أيّ التعديلين حسم المشكلة."
+        }
+      }
+    ]
+  },
+  {
+    "id": "025",
+    "kind": "sim",
+    "cat": "display",
+    "type": {
+      "en": "Help desk simulation",
+      "ar": "محاكاة دعم فني"
+    },
+    "title": {
+      "en": "A black screen and a “No Signal” message",
+      "ar": "شاشة سوداء ورسالة «لا توجد إشارة»"
+    },
+    "summary": {
+      "en": "An HR employee had a deadline in 30 minutes. A spare monitor let her resume work while I traced the black screen to a mismatch between the selected input and the HDMI port.",
+      "ar": "بقيت نصف ساعة على موعد تسليم مهمة لموظفة في الموارد البشرية. تابعت عملها على شاشة احتياطية، ووجدت أن الشاشة الأصلية مضبوطة على مدخل غير الموصول بالكابل."
+    },
+    "tools": "Windows 11 · HDMI · Monitor input selection",
+    "status": {
+      "en": "Display restored in simulation · No escalation needed",
+      "ar": "عادت الصورة في المحاكاة وأُغلق البلاغ دون تصعيد"
+    },
+    "fields": [
+      {
+        "l": {
+          "en": "Phone report",
+          "ar": "البلاغ الهاتفي"
+        },
+        "t": {
+          "en": "An HR employee turned on her Windows 11 desktop and got a black screen. The monitor had worked the previous day. During testing, “No Signal” appeared briefly before the screen went dark again.",
+          "ar": "شغّلت موظفة في الموارد البشرية حاسوبها المكتبي فبقيت الشاشة سوداء رغم أنها كانت تعمل في اليوم السابق. أثناء الفحص ظهرت رسالة <bdi>No Signal</bdi> للحظات ثم اختفت."
+        }
+      },
+      {
+        "l": {
+          "en": "Cable tests",
+          "ar": "اختبار الكابل"
+        },
+        "t": {
+          "en": "With a colleague’s permission, we tried her working HDMI cable on the affected workstation. The screen stayed black. The employee’s original cable worked on the colleague’s computer and monitor. We put both cables back.",
+          "ar": "بإذن زميلتها، جرّبنا كابل الزميلة على جهاز الموظفة وشاشتها، فاستمر غياب الصورة. وعند تجربة كابل الموظفة على جهاز الزميلة وشاشتها ظهرت الصورة. أعدنا كل كابل إلى مكانه."
+        }
+      },
+      {
+        "l": {
+          "en": "Keeping the employee working",
+          "ar": "حل مؤقت لمواصلة العمل"
+        },
+        "t": {
+          "en": "The employee had reported the issue 30 minutes before a deadline. I asked the employee to connect a spare monitor to the same PC using her original cable. The desktop appeared and she could continue working. That narrowed the problem to the original monitor or its settings.",
+          "ar": "كان أمام الموظفة نصف ساعة لتسليم عملها عند الإبلاغ عن المشكلة. طلبت منها توصيل شاشة احتياطية بالحاسوب نفسه وبكابلها الأصلي. ظهر سطح المكتب واستطاعت متابعة عملها، فانحصر الفحص في الشاشة الأصلية وإعداداتها."
+        }
+      },
+      {
+        "l": {
+          "en": "Input selection",
+          "ar": "اختيار مصدر الإدخال"
+        },
+        "t": {
+          "en": "On site, I checked the port label against the monitor’s input menu. The cable was plugged into <strong>HDMI 1</strong>, but the monitor was set to <strong>HDMI 2</strong>. I selected HDMI 1.",
+          "ar": "في المكتب، قارنت رقم المنفذ الموصول بالكابل بمصدر الإدخال المحدد في قائمة الشاشة. كان الكابل في منفذ <bdi>HDMI 1</bdi> والشاشة مضبوطة على <bdi>HDMI 2</bdi>. اخترت <bdi>HDMI 1</bdi>."
+        }
+      },
+      {
+        "l": {
+          "en": "Verification",
+          "ar": "التحقق من الحل"
+        },
+        "t": {
+          "en": "The message cleared and the desktop remained visible on the original monitor. The employee confirmed she could see it. I returned the spare monitor and showed her how to match the selected input to the port label.",
+          "ar": "اختفت الرسالة واستقر عرض سطح المكتب على الشاشة الأصلية. أكدت الموظفة عودة الصورة. أعدت الشاشة الاحتياطية إلى مكانها وشرحت للموظفة كيف تطابق مصدر الإدخال مع رقم المنفذ."
+        }
+      },
+      {
+        "l": {
+          "en": "Key lesson",
+          "ar": "الدرس المستفاد"
+        },
+        "t": {
+          "en": "Next time, I’d ask the user to read the message and compare the selected input with the port label before swapping cables. That check could have saved a colleague an interruption.",
+          "ar": "في المرة القادمة سأطلب من المستخدم قراءة الرسالة ومطابقة مصدر الإدخال مع رقم المنفذ قبل تبديل الكابلات. كان هذا الفحص البسيط كفيلاً بتجنّب مقاطعة عمل الزميلة."
         }
       }
     ]
